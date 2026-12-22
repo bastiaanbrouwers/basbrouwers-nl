@@ -4,12 +4,11 @@ import Base from '../layouts/Base.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import Arrow from '../components/Arrow.astro';
 import { photo } from '../lib/img';
+import { projectPhotos, projectCover, projectFeatured } from '../lib/photos';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 // Homepage selection: each project's featured photos, in project order
-const featured = projects.flatMap((p) =>
-  p.data.featured.map((src) => p.data.photos.find((x) => x.src === src) ?? { src, alt: p.data.title }),
-);
+const featured = projects.flatMap((p) => projectFeatured(p));
 ---
 <Base>
   <section class="wrap hero">
@@ -29,13 +28,13 @@ const featured = projects.flatMap((p) =>
     <div class="list">
       {
         projects.map((p, i) => {
-          const c = photo(p.data.cover);
+          const c = photo(projectCover(p) ?? '');
           return (
             <a class="proj grid8 reveal" href={`/work/${p.id}/`}>
               <span class="n small">{String(i + 1).padStart(2, '0')}</span>
               <div class="meta">
                 <h2 class="h2">{p.data.title}</h2>
-                <p class="small">{p.data.place} · {p.data.year} · {p.data.photos.length} photos</p>
+                <p class="small">{p.data.place} · {p.data.year} · {projectPhotos(p).length} photos</p>
               </div>
               <div class="thumb"><img src={c.src} srcset={c.srcset} sizes="40vw" width={c.width} height={c.height} alt="" loading="lazy" /></div>
               <span class="go"><Arrow /></span>

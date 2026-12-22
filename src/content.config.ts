@@ -9,11 +9,12 @@ const projects = defineCollection({
     place: z.string(),
     year: z.string(),
     intro: z.string(),
-    cover: z.string(),
+    cover: z.string().optional(),
     order: z.number().default(99),
     // Shown on the homepage selection
     featured: z.array(z.string()).default([]),
-    photos: z.array(z.object({ src: z.string(), alt: z.string() })),
+    // Filled by the Lightroom sync when the project is in lightroom.json
+    photos: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
   }),
 });
 

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import { photo } from '../../lib/img';
+import { projectPhotos, projectCover } from '../../lib/photos';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -10,16 +11,17 @@ export async function getStaticPaths() {
 }
 const { p, next } = Astro.props;
 const d = p.data;
-const og = photo(d.cover);
+const photos = projectPhotos(p);
+const og = photo(projectCover(p) ?? '');
 ---
 <Base title={`${d.title} · bas brouwers photography`} description={d.intro} image={og.full}>
   <section class="wrap head">
-    <p class="small reveal">{d.place} · {d.year} · {d.photos.length} photos</p>
+    <p class="small reveal">{d.place} · {d.year} · {photos.length} photos</p>
     <h1 class="h1 reveal">{d.title}</h1>
     <div class="grid8 reveal"><p class="body intro">{d.intro}</p></div>
   </section>
   <section class="wrap grid-sec">
-    <PhotoGrid photos={d.photos} id={p.id} />
+    <PhotoGrid photos={photos} id={p.id} />
   </section>
   {
     next.id !== p.id && (

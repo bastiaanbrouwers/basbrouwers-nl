@@ -10,15 +10,17 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 ## Photos
 
-- Originals live in `public/photos/<project>/`. Export from Lightroom as JPG, long edge 2400 px, quality around 80, sRGB. About 0.5 to 1 MB each.
+- Photos come from public Lightroom albums. `lightroom.json` maps a project slug to its album link. `.github/workflows/lightroom-sync.yml` runs every three hours (and on demand) with `scripts/sync-lightroom.mjs`: it downloads new or re-edited photos at web size to `public/photos/<project>/<asset-id>.jpg`, removes photos that left the album, and writes the album order and captions to `src/data/lightroom/<project>.json`. Bas only works in Lightroom.
+- The sync uses the public endpoints Lightroom's share viewer uses (photos.adobe.io, key `LightroomMobileWeb1`). Undocumented: if Adobe changes them, the sync fails and the site keeps its last photos.
+- A project without an album can list photos in its own frontmatter instead, with files in `public/photos/<project>/`.
 - `scripts/optimise-photos.mjs` runs before every build and writes WebP versions (640, 1280, 2400 px) to `public/photos/_w/` plus sizes to `src/data/photos.json`. Both are generated, not committed.
-- Lightroom share links are not used as image hosting. Share pages are rendered by JavaScript and their image URLs are tied to an edit revision and an Adobe key, so they can change or stop working.
+- The site never loads images from Adobe. Visitors get WebP copies served by Cloudflare.
 - If the library grows past a few hundred photos, move originals to a Cloudflare R2 bucket.
 
 ## Content
 
 - One markdown file per project in `src/content/projects/<slug>.md`. URL: `/work/<slug>/`.
-- Frontmatter: title, place, year, intro, cover, order, featured (photos for the homepage selection), photos (src + alt, in display order).
+- Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
 - `PhotoGrid` keeps every photo at its own shape (justified rows) and opens a full-screen viewer.
 
 ## Design
