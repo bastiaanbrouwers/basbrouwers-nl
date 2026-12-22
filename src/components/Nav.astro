@@ -1,0 +1,27 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/#projects', label: 'projects' },
+  { href: '/workshops/', label: 'workshops' },
+  { href: '/about/', label: 'about' },
+];
+---
+<header class="nav">
+  <div class="wrap row">
+    <a href="/" class="name small">bas brouwers<span class="tail"><span class="dot">.</span>photography</span></a>
+    <nav class="links small">
+      {links.map((l) => <a href={l.href} class:list={{ on: path.startsWith(l.href) && l.href !== '/#projects' }}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>
+<style>
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
+  .row { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; }
+  .name { color: var(--ink); }
+  .dot { color: var(--ink-50); }
+  .links { display: flex; gap: 32px; }
+  .links a { transition: color 0.2s; }
+  .links a:hover, .links a.on { color: var(--ink); }
+  .name { white-space: nowrap; }
+  @media (max-width: 809.98px) { .links { gap: 16px; } .tail { display: none; } }
+</style>

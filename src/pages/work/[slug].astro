@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { photo } from '../../lib/img';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+}
+const { p, next } = Astro.props;
+const d = p.data;
+const og = photo(d.cover);
+---
+<Base title={`${d.title} · bas brouwers photography`} description={d.intro} image={og.full}>
+  <section class="wrap head">
+    <p class="small reveal">{d.place} · {d.year} · {d.photos.length} photos</p>
+    <h1 class="h1 reveal">{d.title}</h1>
+    <div class="grid8 reveal"><p class="body intro">{d.intro}</p></div>
+  </section>
+  <section class="wrap grid-sec">
+    <PhotoGrid photos={d.photos} id={p.id} />
+  </section>
+  {
+    next.id !== p.id && (
+      <section class="wrap section">
+        <p class="label small">.next</p>
+        <a class="h2 nextp" href={`/work/${next.id}/`}>{next.data.title}</a>
+      </section>
+    )
+  }
+</Base>
+<style>
+  .head { padding-top: calc(var(--nav-h) + 96px); }
+  .head .h1 { margin-top: 16px; }
+  .intro { grid-column: 1 / span 4; margin-top: 32px; }
+  .grid-sec { margin-top: 72px; }
+  .nextp { display: inline-block; margin-top: 24px; }
+  .nextp:hover { color: var(--ink-50); }
+  @media (max-width: 1023.98px) { .intro { grid-column: 1 / span 6; } }
+  @media (max-width: 809.98px) { .head { padding-top: calc(var(--nav-h) + 40px); } .grid-sec { margin-top: 40px; } }
+</style>

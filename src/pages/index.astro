@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Arrow from '../components/Arrow.astro';
+import { photo } from '../lib/img';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Homepage selection: each project's featured photos, in project order
+const featured = projects.flatMap((p) =>
+  p.data.featured.map((src) => p.data.photos.find((x) => x.src === src) ?? { src, alt: p.data.title }),
+);
+---
+<Base>
+  <section class="wrap hero">
+    <h1 class="h1 reveal">Travel, portraits<br />and small events.</h1>
+    <div class="grid8 sub reveal">
+      <p class="body lead">Photographs by Bas Brouwers. On the road, in the street and in the room. Plus workshops on the craft behind the shot.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="label small">.selected</p>
+    <div class="grid-wrap reveal"><PhotoGrid photos={featured} id="selected" /></div>
+  </section>
+
+  <section class="wrap section" id="projects">
+    <p class="label small">.projects</p>
+    <div class="list">
+      {
+        projects.map((p, i) => {
+          const c = photo(p.data.cover);
+          return (
+            <a class="proj grid8 reveal" href={`/work/${p.id}/`}>
+              <span class="n small">{String(i + 1).padStart(2, '0')}</span>
+              <div class="meta">
+                <h2 class="h2">{p.data.title}</h2>
+                <p class="small">{p.data.place} · {p.data.year} · {p.data.photos.length} photos</p>
+              </div>
+              <div class="thumb"><img src={c.src} srcset={c.srcset} sizes="40vw" width={c.width} height={c.height} alt="" loading="lazy" /></div>
+              <span class="go"><Arrow /></span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="label small">.workshops</p>
+    <div class="grid8 ws reveal">
+      <h2 class="h2 t">Intention before settings.</h2>
+      <div class="d">
+        <p class="body">Small groups. Craft and identity first, camera second. You leave knowing why you take a picture, not only how.</p>
+        <a class="btn" href="/workshops/">see workshops <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: calc(var(--nav-h) + 120px); }
+  .sub { margin-top: 40px; }
+  .lead { grid-column: 1 / span 4; }
+  .grid-wrap { margin-top: 48px; }
+  .list { margin-top: 24px; }
+  .proj { position: relative; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--ink-10); column-gap: 24px; }
+  .n { grid-column: 1; }
+  .meta { grid-column: 2 / span 4; }
+  .meta .small { margin-top: 8px; }
+  .thumb { grid-column: 6 / span 2; overflow: hidden; }
+  .thumb img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .proj:hover .thumb img { transform: scale(1.04); }
+  .go { grid-column: 8; justify-self: end; transition: transform 0.3s; }
+  .proj:hover .go { transform: rotate(45deg); }
+  .ws { margin-top: 48px; row-gap: 32px; }
+  .t { grid-column: 1 / span 4; }
+  .d { grid-column: 5 / span 4; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  @media (max-width: 1023.98px) {
+    .hero { padding-top: calc(var(--nav-h) + 72px); }
+    .lead { grid-column: 1 / span 6; }
+    .t, .d { grid-column: 1 / span 8; }
+  }
+  @media (max-width: 809.98px) {
+    .hero { padding-top: calc(var(--nav-h) + 40px); }
+    .proj { row-gap: 16px; }
+    .go { display: none; }
+  }
+</style>

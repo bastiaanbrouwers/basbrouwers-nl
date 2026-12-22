@@ -1,0 +1,19 @@
+{
+  "name": "basbrouwers-nl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/optimise-photos.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/optimise-photos.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "astro": "^7.4.12",
+    "sharp": "^0.34.5"
+  }
+}
