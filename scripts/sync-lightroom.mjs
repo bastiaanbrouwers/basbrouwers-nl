@@ -49,7 +49,7 @@ async function listAssets(space, albumHint) {
     const page = await getJSON(url);
     for (const r of page.resources || []) out.push(r.asset || r);
     const next = page.links?.next?.href;
-    url = next ? (next.startsWith('http') ? next : `${API}/v2/spaces/${space}/albums/${album}/${next}`) : null;
+    url = next ? (next.startsWith("http") ? next : `${API}/v2/spaces/${space}/${next.replace(/^\//, "")}`) : null;
   }
   return out;
 }
