@@ -68,7 +68,7 @@ let changed = 0;
 let errors = 0;
 
 for (const [project, shareUrl] of Object.entries(config)) {
-  if (project.startsWith('/')) continue;
+  if (project.startsWith("/")) continue;
   try {
     const { space, album } = await findSpace(shareUrl);
     const assets = await listAssets(space, album);
