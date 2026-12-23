@@ -1,4 +1,12 @@
 {
-  "//": "One public Lightroom album per project. The key is the project slug in src/content/projects. Paused: the full Tajikistan album has 784 photos. Waiting for a curated album.",
-  "//tajikistan": "https://lightroom.adobe.com/shares/2658fe886eec4dc9bc687f7f070cbac7"
+  "//": "Public Lightroom albums for the site. Each album becomes a project at /work/<album-name>/. Order here is the order on the site. dryRun true only lists the albums without downloading.",
+  "dryRun": true,
+  "maxPerAlbum": 120,
+  "albums": [
+    "https://adobe.ly/4jWwaMg",
+    "https://adobe.ly/4k6DbsH",
+    "https://adobe.ly/4ukPINS",
+    "https://adobe.ly/3WNsuDw",
+    "https://adobe.ly/3YLhas7"
+  ]
 }

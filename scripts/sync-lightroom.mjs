@@ -64,45 +64,81 @@ async function download(space, id) {
 
 const config = JSON.parse(readFileSync(join(root, 'lightroom.json'), 'utf8'));
 const state = existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, 'utf8')) : {};
+const DRY = config.dryRun === true;
+const MAX = config.maxPerAlbum || 120;
 let changed = 0;
 let errors = 0;
 
-for (const [project, shareUrl] of Object.entries(config)) {
-  if (project.startsWith("/")) continue;
+const slugify = (name) =>
+  name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[·|].*$/, '').replace(/\bsite\b/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'album';
+
+const albumsOut = [];
+for (const [i, link] of (config.albums || []).entries()) {
   try {
-    const { space, album } = await findSpace(shareUrl);
-    const assets = await listAssets(space, album);
-    note(`${project}: ${assets.length} photos in the album`);
+    const res = await fetch(link, { redirect: 'follow' });
+    const shareUrl = res.url;
+    const html = await res.text();
+    const title = (html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]*)"/)?.[1] || html.match(/<title>([^<]*)<\/title>/)?.[1] || `album ${i + 1}`)
+      .replace(/&amp;/g, '&').replace(/\*+/g, '').replace(/\s+by\s+.*$/i, '').trim();
+    const shareId = shareUrl.split('/shares/')[1]?.replace(/[^a-f0-9]/g, '');
+    const space = html.match(/photos\.adobe\.io\/v2\/spaces\/([a-f0-9]{32})/)?.[1] || shareId;
+    const albumHint = html.match(/albums\/([a-f0-9]{32})/)?.[1] || null;
+    if (!space) throw new Error(`${link} does not open a Lightroom share (landed on ${shareUrl})`);
+    const assets = await listAssets(space, albumHint);
+    const slug = slugify(title);
+    note(`${i + 1}. "${title}" → /work/${slug}/ · ${assets.length} photos${assets.length > MAX ? ` (only the first ${MAX} are used)` : ''}`);
+    albumsOut.push({ slug, name: title, share: shareUrl, count: Math.min(assets.length, MAX) });
+    if (DRY) continue;
+
+    const project = slug;
     const dir = join(root, 'public/photos', project);
     mkdirSync(dir, { recursive: true });
     const keep = new Set();
     const order = [];
-    for (const a of assets) {
+    for (const a of assets.slice(0, MAX)) {
       const file = `${a.id}.jpg`;
       keep.add(file);
       const p = a.payload || {};
-      const rev = p.develop?.croppedWidth + ':' + (a.updated || p.userUpdated || p.develop?.xmpCameraRaw || '');
+      const rev = String(a.updated || p.userUpdated || '') + ':' + JSON.stringify(p.develop?.crop || '') ;
       const out = join(dir, file);
       if (!existsSync(out) || state[a.id] !== rev) {
         const got = await download(space, a.id);
-        if (!got) { fail(`${project}: could not download ${p.importSource?.fileName || a.id}`); errors++; continue; }
+        if (!got) { fail(`${title}: could not download ${p.importSource?.fileName || a.id}`); errors++; continue; }
         writeFileSync(out, got.buf);
         state[a.id] = rev;
         changed++;
       }
-      order.push({ src: `/photos/${project}/${file}`, alt: p.xmp?.dc?.description || p.xmp?.dc?.title || p.importSource?.fileName?.replace(/\.[^.]+$/, '') || '' });
+      order.push({ src: `/photos/${project}/${file}`, alt: p.xmp?.dc?.description || p.xmp?.dc?.title || '' });
     }
-    for (const f of readdirSync(dir)) if (/^[a-f0-9]{32}\.jpg$/.test(f) && !keep.has(f)) { unlinkSync(join(dir, f)); changed++; }
+    for (const f of readdirSync(dir)) if (!keep.has(f)) { unlinkSync(join(dir, f)); changed++; }
     mkdirSync(join(root, 'src/data/lightroom'), { recursive: true });
     writeFileSync(join(root, 'src/data/lightroom', `${project}.json`), JSON.stringify(order, null, 2) + '\n');
   } catch (e) {
-    fail(`${project}: ${e.message}`);
+    fail(`${link}: ${e.message}`);
     errors++;
   }
 }
 
-writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
-note(`${changed} photo file(s) changed.`);
+const dupes = albumsOut.map((a) => a.slug).filter((s, i, all) => all.indexOf(s) !== i);
+if (dupes.length) { fail(`Two albums would get the same address: ${dupes.join(', ')}. Rename one in Lightroom.`); errors++; }
+
+if (!DRY && !errors) {
+  mkdirSync(join(root, 'src/data/lightroom'), { recursive: true });
+  writeFileSync(join(root, 'src/data/lightroom/albums.json'), JSON.stringify(albumsOut, null, 2) + '\n');
+  // Remove photo folders and data of albums that are no longer listed
+  const live = new Set(albumsOut.map((a) => a.slug));
+  for (const f of readdirSync(join(root, 'src/data/lightroom'))) {
+    const slug = f.replace(/\.json$/, '');
+    if (f !== 'albums.json' && !live.has(slug)) {
+      unlinkSync(join(root, 'src/data/lightroom', f));
+      const dir = join(root, 'public/photos', slug);
+      if (existsSync(dir)) for (const x of readdirSync(dir)) if (/^[a-f0-9]{32}\.jpg$/.test(x)) unlinkSync(join(dir, x));
+    }
+  }
+  writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+}
+note(DRY ? 'Test run: nothing downloaded.' : `${changed} photo file(s) changed.`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Lightroom sync\n\n${log.map((l) => `- ${l}`).join('\n')}\n`);
-for (const l of log.slice(0, 8)) if (!l.startsWith('ERROR')) console.log(`::notice::${l}`);
+for (const l of log.slice(0, 9)) if (!l.startsWith('ERROR')) console.log(`::notice::${l}`);
 if (errors) process.exit(1);
