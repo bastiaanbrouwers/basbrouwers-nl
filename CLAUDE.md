@@ -23,6 +23,12 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 - Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
 - `PhotoGrid` keeps every photo at its own shape (justified rows) and opens a full-screen viewer.
 
+## Homepage
+
+- Only type and photos: "bas brouwers / photographer" in large type, fading to 30% after 3 seconds (full again on hover). Pill buttons (projects, workshops, about) to the right of "photographer", rounded, thin outline, background blur.
+- Behind it a random slideshow of every synced photo, one at a time, set like a print with a thin white border, 3 seconds each. No menu or footer on this page.
+- Projects list lives at /work/.
+
 ## Design
 
 - Light version of bas.plus: paper `#f4f3ef`, ink `#0c0c0b`, ink at 55% for body copy, green `#00ff77` for selection only.

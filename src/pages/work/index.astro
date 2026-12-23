@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { photo } from '../../lib/img';
+import { getProjects } from '../../lib/projects';
+const projects = await getProjects();
+---
+<Base title="projects · bas brouwers photography">
+  <section class="wrap head">
+    <p class="small reveal">.projects</p>
+    <h1 class="h1 reveal">Projects</h1>
+  </section>
+  <section class="wrap list">
+    {
+      projects.map((p, i) => {
+        const c = photo(p.cover ?? '');
+        return (
+          <a class="proj grid8 reveal" href={`/work/${p.slug}/`}>
+            <span class="n small">{String(i + 1).padStart(2, '0')}</span>
+            <div class="meta">
+              <h2 class="h2">{p.title}</h2>
+              <p class="small">{[p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ')}</p>
+            </div>
+            <div class="thumb">{p.cover && <img src={c.src} srcset={c.srcset} sizes="30vw" width={c.width} height={c.height} alt="" loading={i < 3 ? 'eager' : 'lazy'} />}</div>
+            <span class="go"><Arrow /></span>
+          </a>
+        );
+      })
+    }
+  </section>
+</Base>
+<style>
+  .head { padding-top: calc(var(--nav-h) + 96px); }
+  .head .h1 { margin-top: 16px; }
+  .list { margin-top: 48px; border-top: 1px solid var(--ink-10); }
+  .proj { position: relative; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--ink-10); column-gap: 24px; }
+  .n { grid-column: 1; }
+  .meta { grid-column: 2 / span 4; }
+  .meta .small { margin-top: 8px; }
+  .thumb { grid-column: 6 / span 2; overflow: hidden; background: var(--ink-10); aspect-ratio: 3 / 2; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .proj:hover .thumb img { transform: scale(1.04); }
+  .go { grid-column: 8; justify-self: end; transition: transform 0.3s; }
+  .proj:hover .go { transform: rotate(45deg); }
+  @media (max-width: 809.98px) { .head { padding-top: calc(var(--nav-h) + 40px); } .proj { row-gap: 16px; } .go { display: none; } }
+</style>

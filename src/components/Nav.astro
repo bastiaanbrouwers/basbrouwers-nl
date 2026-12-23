@@ -1,7 +1,7 @@
 ---
 const path = Astro.url.pathname;
 const links = [
-  { href: '/#projects', label: 'projects' },
+  { href: '/work/', label: 'projects' },
   { href: '/workshops/', label: 'workshops' },
   { href: '/about/', label: 'about' },
 ];
@@ -10,7 +10,7 @@ const links = [
   <div class="wrap row">
     <a href="/" class="name small">bas brouwers<span class="tail"><span class="dot">.</span>photography</span></a>
     <nav class="links small">
-      {links.map((l) => <a href={l.href} class:list={{ on: path.startsWith(l.href) && l.href !== '/#projects' }}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} class:list={{ on: path.startsWith(l.href) }}>{l.label}</a>)}
     </nav>
   </div>
 </header>

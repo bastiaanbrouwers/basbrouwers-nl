@@ -2,11 +2,12 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; image?: string }
+interface Props { title?: string; description?: string; image?: string; bare?: boolean }
 const {
   title = 'bas brouwers · photography',
   description = 'Travel photography, portraits and small events. Workshops on the craft of photography.',
   image,
+  bare = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -30,10 +31,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
   </head>
   <body>
-    <div class="bg-lines" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-    <Nav />
+    {!bare && <div class="bg-lines" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>}
+    {!bare && <Nav />}
     <main><slot /></main>
-    <Footer />
+    {!bare && <Footer />}
     <script>
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
