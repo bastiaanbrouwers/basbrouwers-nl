@@ -14,7 +14,7 @@ const projects = await getProjects();
         const c = photo(p.cover ?? '');
         return (
           <a class="tile reveal" href={`/work/${p.slug}/`} style={c.color ? `--c:${c.color}` : ''}>
-            <div class="img">{p.cover && <img src={c.src} srcset={c.srcset} sizes="(max-width: 809px) 100vw, 50vw" width={c.width} height={c.height} alt="" loading={i < 4 ? 'eager' : 'lazy'} />}</div>
+            <div class="img">{p.cover && <img style={`object-position:${p.coverPosition}`} src={c.src} srcset={c.srcset} sizes="(max-width: 809px) 100vw, 50vw" width={c.width} height={c.height} alt="" loading={i < 4 ? 'eager' : 'lazy'} />}</div>
             <div class="cap">
               <h2 class="h3">{p.title}</h2>
               <span class="small">{[p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ')}</span>

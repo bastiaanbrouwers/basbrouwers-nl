@@ -20,7 +20,7 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 ## Content
 
 - Projects come from `src/data/lightroom/albums.json` (written by the sync). An optional `src/content/projects/<slug>.md` adds title, place, year, intro, cover and featured. `src/lib/projects.ts` merges the two.
-- Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
+- Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), coverPosition (optional crop anchor for the cover tile, e.g. bottom), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
 
 ## Homepage
 
@@ -32,10 +32,12 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 - Same look as the homepage: coloured background, white type, photos first. Project pages take the colour of their cover photo. Other pages use a warm dark grey (`--bg` default in `Base.astro`).
 - `Header.astro`: the name small at the top left, two lines as tall as the buttons, with the same pill buttons right after it. Fixed, with a fade in the page colour behind it.
-- Clicking from the homepage, the big name glides to the top left and shrinks, the buttons move with it. This is a cross-page view transition (`@view-transition` in global.css, names `brand` and `nav`). Works in Chrome, Edge and Safari 18.2+. Other browsers just load the page.
+- Clicking from the homepage, the big name glides to the top left and shrinks, the buttons move with it. The page content (`main`, transition name `content`) fades out fast and only comes in after 0.7 s, once the name has arrived. This is a cross-page view transition (`@view-transition` in global.css, names `brand` and `nav`). Works in Chrome, Edge and Safari 18.2+. Other browsers just load the page.
 - `PhotoGrid`: equal columns (3 on desktop, 2 below 1024 px). A landscape fills one cell, a portrait spans two rows so it stands as tall as two landscapes, a panorama spans two columns. Dense packing fills gaps. Click opens a full-screen viewer.
 - /work/ shows the projects as large cover tiles, two per row.
 - No links to bas.plus or mentions of design work on this site.
+- /workshops/: copy from the old Lovable page (craft-of-photography.lovable.app), without dates or prices. No workshops are planned, so the call to action is "register interest" (Google Form) plus Instagram for questions. The three photos are placeholders from the albums until Bas sends the workshop photos.
+- /about/: Bas's own copy ("Hi, Bas here,"), with email and Instagram (@bastiaanbrouwers) buttons.
 
 ## Design
 

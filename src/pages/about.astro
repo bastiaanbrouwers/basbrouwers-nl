@@ -1,23 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+const email = 'basbrouwers@me.com';
 ---
-<Base title="about · bas brouwers photography">
+<Base title="about · bas brouwers photography" description="Photographer. Behind a camera since I was ten. Workshops and classes on the craft of photography.">
   <section class="wrap head">
-    <p class="small reveal">.about</p>
-    <h1 class="h1 reveal">Bas Brouwers</h1>
+    <h1 class="h1 reveal">Hi, Bas here,</h1>
     <div class="grid8 body-grid reveal">
       <div class="txt">
-        <p class="body">Photographer, based in Utrecht.</p>
-        <p class="body">I shoot travel, portraits and small events. I also teach workshops and photo walks on the craft behind the shot. No weddings.</p>
+        <p class="body">I'm a photographer and I've held a photo camera since I was 10 years old. I started out with film photography, and shot with dozens of cameras.</p>
+        <p class="body">I've also set up and accompanied over 35 big photo and video productions as Creative Director, and I've taught from small workshops to classes at art school, helping others discover their creative voice.</p>
+        <p class="body">If you'd like to get in touch, send me an email or follow me on Instagram.</p>
+        <div class="btns">
+          <a class="btn" href={`mailto:${email}`}>{email} <Arrow /></a>
+          <a class="btn" href="https://www.instagram.com/bastiaanbrouwers/" target="_blank" rel="noopener">@bastiaanbrouwers <Arrow /></a>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 <style>
   .head { padding-top: 160px; }
-  .head .h1 { margin-top: 16px; }
   .body-grid { margin-top: 40px; }
-  .txt { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
-  @media (max-width: 1023.98px) { .txt { grid-column: 1 / span 6; } }
+  .txt { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .txt .body { color: var(--ink); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  @media (max-width: 1023.98px) { .txt { grid-column: 1 / span 7; } }
   @media (max-width: 809.98px) { .head { padding-top: 120px; } }
 </style>

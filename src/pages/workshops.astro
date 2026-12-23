@@ -1,49 +1,121 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
-const parts = [
-  { n: '01', t: 'Intention', d: 'What do you want to say, and to whom. Before you touch a setting.' },
-  { n: '02', t: 'Craft', d: 'Light, composition and timing. The camera as a tool, not the point.' },
-  { n: '03', t: 'Identity', d: 'Finding your own way of seeing, and keeping it consistent.' },
+import { photo } from '../lib/img';
+import { getProjects } from '../lib/projects';
+
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeGDig75UgrktzB7gE4KCbHHyUmnYgUieIIG8HEMU2kbYMC-w/viewform?usp=dialog';
+const IG = 'https://www.instagram.com/bastiaanbrouwers/';
+
+// Placeholder pictures from the albums until the workshop photos are added:
+// the first portrait and two landscapes found.
+const all = (await getProjects()).flatMap((p) => p.photos.map((x) => ({ ...x, ...photo(x.src) })));
+const tall = all.find((p) => p.height > p.width);
+const wide = all.filter((p) => p.width > p.height).slice(3, 5);
+const pics = [wide[0], tall, wide[1]].filter(Boolean);
+const bg = tall?.color;
+
+const forWho = [
+  'Bought a camera but never really got into it',
+  "Feel curious about photography but don't know where to start",
+  'Want to get better at taking photos that feel unique',
+];
+const explore = [
+  'Your camera, the settings, and what kind of photographer you naturally are',
+  'How to shoot technically strong photos and how your personality shapes the way you work',
+  'Editing, gear, and the camera skills that fit the way you see the world',
 ];
 ---
-<Base title="workshops · bas brouwers photography" description="Photography workshops and photo walks. Intention before settings.">
+<Base title="workshops · bas brouwers photography" description="Learn the craft of photography. A 2-day workshop in Utrecht, in Dutch or English." bg={bg}>
   <section class="wrap head">
-    <p class="small reveal">.workshops and photo walks</p>
-    <h1 class="h1 reveal">Intention<br />before settings.</h1>
+    <p class="small reveal">2-day workshop · Utrecht · Dutch or English</p>
+    <h1 class="h1 reveal">Learn the craft<br />of photography</h1>
     <div class="grid8 reveal">
-      <p class="body intro">Small groups, built in parts. We start with why you take a picture, then work on how. AI shows up as a teaching tool, never as a gimmick.</p>
+      <div class="intro">
+        <p class="body">If you've ever wanted to understand photography, not just how your camera works, but how it can fit the way you see the world, this workshop is for you.</p>
+        <a class="btn" href={FORM} target="_blank" rel="noopener">register interest <Arrow /></a>
+      </div>
     </div>
   </section>
+
+  <section class="wrap section pics reveal">
+    {pics.map((p, i) => (
+      <figure class:list={['pic', { tall: p.height > p.width }]}>
+        <img src={p.src} srcset={p.srcset} sizes="(max-width: 809px) 100vw, 33vw" width={p.width} height={p.height} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+      </figure>
+    ))}
+  </section>
+
   <section class="wrap section">
-    <p class="label small">.how it works</p>
-    <div class="grid8 parts">
-      {parts.map((p) => (
-        <div class="part reveal">
-          <span class="small">{p.n}</span>
-          <h2 class="h3">{p.t}</h2>
-          <p class="body">{p.d}</p>
-        </div>
-      ))}
+    <div class="grid8 lists">
+      <div class="col reveal">
+        <p class="label small">.designed for people who</p>
+        <ul>{forWho.map((t) => <li class="h3">{t}</li>)}</ul>
+      </div>
+      <div class="col reveal">
+        <p class="label small">.we'll explore</p>
+        <ul>{explore.map((t) => <li class="h3">{t}</li>)}</ul>
+      </div>
     </div>
-    <div class="cta reveal">
-      <a class="btn" href="https://craft-of-photography.lovable.app" target="_blank" rel="noopener">dates and booking <Arrow /></a>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid8 two reveal">
+      <p class="body">In a small group I'll tailor the day to each person and show you how to do all of this on your own camera. This way you get familiar with your own gear right away, and photography becomes a bit easier to understand.</p>
+      <p class="body">We'll dive into developing your own style, why you like it, and what kind of gear, lenses or editing flow might suit you. This way you can make it your own and focus on the parts of photography you enjoy.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2 quote reveal">Everyone takes photos differently, because everyone sees differently.</h2>
+    <div class="grid8 reveal">
+      <p class="body after">Some people observe quietly. Others interact boldly. Some love the chase while others love the edit. Photography isn't just about settings or lenses, it's about who you are behind the camera. That's why I host this workshop: to help you understand your camera and your perspective, so your photos feel more like you.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <p class="label small">.next dates</p>
+    <div class="grid8 reg reveal">
+      <h2 class="h2 t">No dates planned right now.</h2>
+      <div class="d">
+        <p class="body">Register your interest and I'll let you know as soon as the next workshop is set. Two Saturdays in Utrecht, in Dutch or English, in a small group.</p>
+        <div class="btns">
+          <a class="btn" href={FORM} target="_blank" rel="noopener">register interest <Arrow /></a>
+          <a class="btn" href={IG} target="_blank" rel="noopener">questions? @bastiaanbrouwers <Arrow /></a>
+        </div>
+      </div>
     </div>
   </section>
 </Base>
 <style>
   .head { padding-top: 160px; }
   .head .h1 { margin-top: 16px; }
-  .intro { grid-column: 1 / span 4; margin-top: 32px; }
-  .parts { margin-top: 48px; column-gap: 24px; row-gap: 48px; }
-  .part { grid-column: span 2; display: flex; flex-direction: column; gap: 12px; }
-  .part:nth-child(1) { grid-column: 1 / span 2; }
-  .part:nth-child(2) { grid-column: 4 / span 2; }
-  .part:nth-child(3) { grid-column: 7 / span 2; }
-  .cta { margin-top: 72px; }
+  .intro { grid-column: 1 / span 5; margin-top: 32px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  .intro .body, .two .body, .after, .d .body { color: var(--ink); }
+  .pics { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 12px; align-items: center; }
+  .pic { margin: 0; overflow: hidden; aspect-ratio: 3 / 2; }
+  .pic.tall { aspect-ratio: 2 / 3; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .lists { column-gap: 24px; row-gap: 64px; }
+  .col { grid-column: span 4; }
+  .col ul { list-style: none; margin: 24px 0 0; padding: 0; }
+  .col li { padding: 16px 0; border-bottom: 1px solid var(--ink-10); }
+  .two { column-gap: 24px; row-gap: 24px; }
+  .two .body:first-child { grid-column: 1 / span 4; }
+  .two .body:last-child { grid-column: 5 / span 4; }
+  .quote { max-width: 18ch; }
+  .after { grid-column: 1 / span 5; margin-top: 32px; }
+  .reg { margin-top: 48px; row-gap: 32px; }
+  .t { grid-column: 1 / span 4; }
+  .d { grid-column: 5 / span 4; display: flex; flex-direction: column; gap: 32px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 1023.98px) {
-    .intro { grid-column: 1 / span 6; }
-    .part:nth-child(n) { grid-column: span 8; }
+    .intro, .after { grid-column: 1 / span 7; }
+    .col, .two .body:first-child, .two .body:last-child, .t, .d { grid-column: 1 / span 8; }
   }
-  @media (max-width: 809.98px) { .head { padding-top: 120px; } }
+  @media (max-width: 809.98px) {
+    .head { padding-top: 120px; }
+    .pics { grid-template-columns: 1fr; }
+    .pic.tall { display: none; }
+  }
 </style>

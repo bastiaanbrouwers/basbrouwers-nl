@@ -10,6 +10,8 @@ const projects = defineCollection({
     year: z.string().optional(),
     intro: z.string().optional(),
     cover: z.string().optional(),
+    // CSS object-position for the cover crop, e.g. bottom, top, 30% 70%
+    coverPosition: z.string().optional(),
     order: z.number().default(99),
     // Shown on the homepage selection
     featured: z.array(z.string()).default([]),

@@ -14,6 +14,7 @@ export type Project = {
   intro: string;
   photos: Photo[];
   cover?: string;
+  coverPosition: string;
   featured: Photo[];
 };
 
@@ -39,6 +40,7 @@ export async function getProjects(): Promise<Project[]> {
       intro: d?.intro || '',
       photos: withAlt,
       cover,
+      coverPosition: d?.coverPosition || 'center',
       featured: picked.length ? picked : withAlt.slice(0, 3),
     };
   };
