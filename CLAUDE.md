@@ -10,7 +10,7 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 ## Photos
 
-- Photos come from public Lightroom albums. `lightroom.json` maps a project slug to its album link. `.github/workflows/lightroom-sync.yml` runs every three hours (and on demand) with `scripts/sync-lightroom.mjs`: it downloads new or re-edited photos at web size to `public/photos/<project>/<asset-id>.jpg`, removes photos that left the album, and writes the album order and captions to `src/data/lightroom/<project>.json`. Bas only works in Lightroom.
+- Photos come from public Lightroom albums. `lightroom.json` lists the album links (short adobe.ly links work). Each album becomes a project at `/work/<album-name>/`, in that order. `dryRun: true` only lists the albums. `maxPerAlbum` caps the photos per album. `.github/workflows/lightroom-sync.yml` runs every three hours (and on demand) with `scripts/sync-lightroom.mjs`: it downloads new or re-edited photos at web size to `public/photos/<project>/<asset-id>.jpg`, removes photos that left the album, and writes the album order and captions to `src/data/lightroom/<project>.json`. Bas only works in Lightroom.
 - The sync uses the public endpoints Lightroom's share viewer uses (photos.adobe.io, key `LightroomMobileWeb1`). Undocumented: if Adobe changes them, the sync fails and the site keeps its last photos.
 - A project without an album can list photos in its own frontmatter instead, with files in `public/photos/<project>/`.
 - `scripts/optimise-photos.mjs` runs before every build and writes WebP versions (640, 1280, 2400 px) to `public/photos/_w/` plus sizes to `src/data/photos.json`. Both are generated, not committed.
@@ -19,7 +19,7 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 ## Content
 
-- One markdown file per project in `src/content/projects/<slug>.md`. URL: `/work/<slug>/`.
+- Projects come from `src/data/lightroom/albums.json` (written by the sync). An optional `src/content/projects/<slug>.md` adds title, place, year, intro, cover and featured. `src/lib/projects.ts` merges the two.
 - Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
 - `PhotoGrid` keeps every photo at its own shape (justified rows) and opens a full-screen viewer.
 

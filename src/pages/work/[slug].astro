@@ -1,33 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import { photo } from '../../lib/img';
-import { projectPhotos, projectCover } from '../../lib/photos';
+import { getProjects } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  return all.map((p, i) => ({ params: { slug: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+  const all = await getProjects();
+  return all.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: all[(i + 1) % all.length] } }));
 }
 const { p, next } = Astro.props;
-const d = p.data;
-const photos = projectPhotos(p);
-const og = photo(projectCover(p) ?? '');
+const og = photo(p.cover ?? '');
+const meta = [p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ');
 ---
-<Base title={`${d.title} · bas brouwers photography`} description={d.intro} image={og.full}>
+<Base title={`${p.title} · bas brouwers photography`} description={p.intro || `${p.title}. Photographs by Bas Brouwers.`} image={og.full}>
   <section class="wrap head">
-    <p class="small reveal">{d.place} · {d.year} · {photos.length} photos</p>
-    <h1 class="h1 reveal">{d.title}</h1>
-    <div class="grid8 reveal"><p class="body intro">{d.intro}</p></div>
+    <p class="small reveal">{meta}</p>
+    <h1 class="h1 reveal">{p.title}</h1>
+    {p.intro && <div class="grid8 reveal"><p class="body intro">{p.intro}</p></div>}
   </section>
   <section class="wrap grid-sec">
-    <PhotoGrid photos={photos} id={p.id} />
+    <PhotoGrid photos={p.photos} id={p.slug} />
   </section>
   {
-    next.id !== p.id && (
+    next.slug !== p.slug && (
       <section class="wrap section">
         <p class="label small">.next</p>
-        <a class="h2 nextp" href={`/work/${next.id}/`}>{next.data.title}</a>
+        <a class="h2 nextp" href={`/work/${next.slug}/`}>{next.title}</a>
       </section>
     )
   }

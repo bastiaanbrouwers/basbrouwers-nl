@@ -6,9 +6,9 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    place: z.string(),
-    year: z.string(),
-    intro: z.string(),
+    place: z.string().optional(),
+    year: z.string().optional(),
+    intro: z.string().optional(),
     cover: z.string().optional(),
     order: z.number().default(99),
     // Shown on the homepage selection
