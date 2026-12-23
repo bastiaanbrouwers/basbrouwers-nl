@@ -1,7 +1,7 @@
 {
   "//": "Public Lightroom albums for the site. Each album becomes a project at /work/<album-name>/. Order here is the order on the site. dryRun true only lists the albums without downloading.",
-  "dryRun": true,
-  "maxPerAlbum": 120,
+  "dryRun": false,
+  "maxPerAlbum": 200,
   "albums": [
     "https://adobe.ly/4jWwaMg",
     "https://adobe.ly/4k6DbsH",
