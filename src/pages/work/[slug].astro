@@ -12,7 +12,7 @@ const { p, next } = Astro.props;
 const og = photo(p.cover ?? '');
 const meta = [p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ');
 ---
-<Base title={`${p.title} · bas brouwers photography`} description={p.intro || `${p.title}. Photographs by Bas Brouwers.`} image={og.full}>
+<Base title={`${p.title} · bas brouwers photography`} description={p.intro || `${p.title}. Photographs by Bas Brouwers.`} image={og.full} bg={og.color}>
   <section class="wrap head">
     <p class="small reveal">{meta}</p>
     <h1 class="h1 reveal">{p.title}</h1>
@@ -31,12 +31,12 @@ const meta = [p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ');
   }
 </Base>
 <style>
-  .head { padding-top: calc(var(--nav-h) + 96px); }
+  .head { padding-top: 160px; }
   .head .h1 { margin-top: 16px; }
   .intro { grid-column: 1 / span 4; margin-top: 32px; }
-  .grid-sec { margin-top: 72px; }
+  .grid-sec { margin-top: 64px; }
   .nextp { display: inline-block; margin-top: 24px; }
   .nextp:hover { color: var(--ink-50); }
   @media (max-width: 1023.98px) { .intro { grid-column: 1 / span 6; } }
-  @media (max-width: 809.98px) { .head { padding-top: calc(var(--nav-h) + 40px); } .grid-sec { margin-top: 40px; } }
+  @media (max-width: 809.98px) { .head { padding-top: 120px; } .grid-sec { margin-top: 40px; } }
 </style>

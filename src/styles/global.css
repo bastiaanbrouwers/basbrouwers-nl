@@ -3,16 +3,18 @@
 @import '@fontsource/dm-mono/300.css';
 
 /*
-  Light version of the bas.plus design system.
-  Same type scale, grid, labels, buttons and markers. Paper instead of black.
+  The bas.plus design system on colour. Every page sits on a saturated
+  background taken from a photo, with white type. Same type scale, grid,
+  labels, buttons and markers.
   Breakpoints: 1440, 1024, 810.
 */
 :root {
-  --paper: #f4f3ef;
-  --ink: #0c0c0b;
-  --ink-50: rgba(12, 12, 11, 0.55);
-  --ink-25: rgba(12, 12, 11, 0.22);
-  --ink-10: rgba(12, 12, 11, 0.08);
+  --paper: #f4f3ef; /* print border */
+  --bg: #3d3a35; /* page colour, set per page from a photo */
+  --ink: #ffffff;
+  --ink-50: rgba(255, 255, 255, 0.66);
+  --ink-25: rgba(255, 255, 255, 0.3);
+  --ink-10: rgba(255, 255, 255, 0.14);
   --green: #00ff77;
 
   --sans: 'Manrope', system-ui, sans-serif;
@@ -38,7 +40,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html {
   overflow-x: clip;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -61,7 +63,7 @@ h1, h2, h3, p, figure { margin: 0; }
 /* Column lines */
 .bg-lines { position: absolute; inset: 0 0 auto 0; height: max(100vh, 1000px); z-index: -1; pointer-events: none; }
 .bg-lines .wrap { height: 100%; display: flex; justify-content: space-between; }
-.bg-lines span { width: 1px; height: 100%; background: linear-gradient(180deg, rgba(12,12,11,0.1) 0%, rgba(12,12,11,0.05) 70%, rgba(12,12,11,0) 100%); }
+.bg-lines span { width: 1px; height: 100%; background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 70%, rgba(255,255,255,0) 100%); }
 @media (max-width: 809.98px) { .bg-lines span:nth-child(even) { display: none; } }
 
 /* Type */
@@ -94,7 +96,7 @@ h1, h2, h3, p, figure { margin: 0; }
 /* Marker on the right content edge */
 .marker { position: absolute; right: calc(var(--pad) - 36px); width: 72px; height: 24px; pointer-events: none; }
 .marker::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink-25); }
-.marker::after { content: ''; position: absolute; left: 24px; top: 0; width: 24px; height: 24px; border: 1px solid var(--ink-25); border-radius: 50%; background: var(--paper); }
+.marker::after { content: ''; position: absolute; left: 24px; top: 0; width: 24px; height: 24px; border: 1px solid var(--ink-25); border-radius: 50%; background: var(--bg); }
 @media (max-width: 809.98px) { .marker { display: none; } }
 
 /* Outline button with arrow */
@@ -105,7 +107,7 @@ h1, h2, h3, p, figure { margin: 0; }
   transition: background 0.3s ease, color 0.3s ease;
 }
 .btn svg { transition: transform 0.3s ease; }
-.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--ink); color: var(--bg); }
 .btn:hover svg { transform: rotate(45deg); }
 
 /* Reveal on scroll */
@@ -115,3 +117,36 @@ h1, h2, h3, p, figure { margin: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Pill buttons: the menu on every page */
+.pills { display: flex; gap: 8px; flex-shrink: 0; view-transition-name: nav; }
+.pills a {
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.pills a:hover, .pills a.on { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.75); }
+@media (max-width: 809.98px) { .pills a { font-size: 11px; padding: 8px 12px; } }
+
+/* The name, big on the homepage, small top left everywhere else */
+.brand { view-transition-name: brand; color: #fff; font-weight: 500; letter-spacing: -0.04em; }
+.brand span { display: block; }
+
+/* Smooth move between pages (Chrome, Edge, Safari 18.2+; others just load) */
+@view-transition { navigation: auto; }
+::view-transition-group(brand),
+::view-transition-group(nav) { animation-duration: 0.75s; animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.5s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

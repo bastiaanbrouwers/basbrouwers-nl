@@ -13,9 +13,6 @@ const email = 'basbrouwers@me.com';
     </div>
     <div class="bottom small">
       <span>© {new Date().getFullYear()} bas brouwers</span>
-      <span class="out">
-        <a href="https://bas.plus" target="_blank" rel="noopener">bas.plus</a>
-      </span>
     </div>
   </div>
 </footer>
@@ -24,9 +21,7 @@ const email = 'basbrouwers@me.com';
   .top { margin-top: 48px; align-items: end; row-gap: 32px; }
   .ask { grid-column: 1 / span 5; }
   .cta { grid-column: 7 / span 2; display: flex; justify-content: flex-end; }
-  .bottom { margin-top: 120px; display: flex; justify-content: space-between; border-top: 1px solid var(--ink-10); padding-top: 24px; }
-  .out { display: flex; gap: 24px; }
-  .out a:hover { color: var(--ink); }
+  .bottom { margin-top: 120px; border-top: 1px solid var(--ink-10); padding-top: 24px; }
   @media (max-width: 1023.98px) { .ask { grid-column: 1 / span 8; } .cta { grid-column: 1 / span 8; justify-content: flex-start; } }
   @media (max-width: 809.98px) { .bottom { margin-top: 64px; } }
 </style>

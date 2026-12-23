@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Arrow from '../components/Arrow.astro';
 ---
 <Base title="about · bas brouwers photography">
   <section class="wrap head">
@@ -8,19 +7,17 @@ import Arrow from '../components/Arrow.astro';
     <h1 class="h1 reveal">Bas Brouwers</h1>
     <div class="grid8 body-grid reveal">
       <div class="txt">
-        <p class="body">Photographer and creative director, based in Utrecht.</p>
-        <p class="body">I trained as a graphic designer at AKV St. Joost and have worked in design and creative direction since 2007. I taught graphic and media design at Media College Amsterdam. Photography is where I slow down.</p>
-        <p class="body">I shoot travel, portraits and small events, and I teach workshops and photo walks. No weddings.</p>
-        <a class="btn" href="https://bas.plus" target="_blank" rel="noopener">design work on bas.plus <Arrow /></a>
+        <p class="body">Photographer, based in Utrecht.</p>
+        <p class="body">I shoot travel, portraits and small events. I also teach workshops and photo walks on the craft behind the shot. No weddings.</p>
       </div>
     </div>
   </section>
 </Base>
 <style>
-  .head { padding-top: calc(var(--nav-h) + 96px); }
+  .head { padding-top: 160px; }
   .head .h1 { margin-top: 16px; }
   .body-grid { margin-top: 40px; }
   .txt { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
   @media (max-width: 1023.98px) { .txt { grid-column: 1 / span 6; } }
-  @media (max-width: 809.98px) { .head { padding-top: calc(var(--nav-h) + 40px); } }
+  @media (max-width: 809.98px) { .head { padding-top: 120px; } }
 </style>

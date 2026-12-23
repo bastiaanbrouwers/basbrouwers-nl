@@ -21,19 +21,26 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 - Projects come from `src/data/lightroom/albums.json` (written by the sync). An optional `src/content/projects/<slug>.md` adds title, place, year, intro, cover and featured. `src/lib/projects.ts` merges the two.
 - Frontmatter: title, place, year, intro, cover (optional, defaults to the first photo), order, featured (optional photo paths for the homepage, defaults to the first six), photos (only for projects without a Lightroom album).
-- `PhotoGrid` keeps every photo at its own shape (justified rows) and opens a full-screen viewer.
 
 ## Homepage
 
-- Full-screen slideshow of every synced photo in random order, 3 seconds each, no repeats until all have shown. Each photo sits like a print with a wide border in the paper colour.
+- Full-screen slideshow of every synced photo in random order, 3 seconds each, no repeats until all have shown. Each photo sits large, like a print with a wide border in the paper colour.
 - The page background changes with each photo to a saturated colour taken from it. `scripts/optimise-photos.mjs` works this out per photo (hue from the most colourful pixels, kept mid-dark for white type) and stores it as `color` in `src/data/photos.json`. Near-grey photos get a warm dark grey.
-- White type, centred vertically: "bas brouwers" large, "photographer" smaller with the pill buttons (PROJECTS, WORKSHOPS, ABOUT) right after it. Type fades to 30% after 3 seconds, back to full while hovering the buttons. Pills: uppercase mono, rounded, thin white outline, background blur.
-- No menu or footer on this page. The projects list lives at /work/.
+- "bas brouwers / photographer" in large white type, both lines the same size, centred vertically, with the pill buttons (PROJECTS, WORKSHOPS, ABOUT) at the end of the second line. Type fades to 30% after 3 seconds.
+
+## Every other page
+
+- Same look as the homepage: coloured background, white type, photos first. Project pages take the colour of their cover photo. Other pages use a warm dark grey (`--bg` default in `Base.astro`).
+- `Header.astro`: the name small at the top left, two lines as tall as the buttons, with the same pill buttons right after it. Fixed, with a fade in the page colour behind it.
+- Clicking from the homepage, the big name glides to the top left and shrinks, the buttons move with it. This is a cross-page view transition (`@view-transition` in global.css, names `brand` and `nav`). Works in Chrome, Edge and Safari 18.2+. Other browsers just load the page.
+- `PhotoGrid`: equal columns (3 on desktop, 2 below 1024 px). A landscape fills one cell, a portrait spans two rows so it stands as tall as two landscapes, a panorama spans two columns. Dense packing fills gaps. Click opens a full-screen viewer.
+- /work/ shows the projects as large cover tiles, two per row.
+- No links to bas.plus or mentions of design work on this site.
 
 ## Design
 
-- Light version of bas.plus: paper `#f4f3ef`, ink `#0c0c0b`, ink at 55% for body copy, green `#00ff77` for selection only.
-- Manrope and DM Mono 300. Same type scale, 8-column grid with column lines, dot labels with a rule, square outline buttons with ↗.
+- The bas.plus design system on colour: white type on `--bg`, white at 66% for body copy, `#f4f3ef` for print borders.
+- Manrope and DM Mono 300. Same type scale, 8-column grid with column lines, dot labels with a rule, rounded pill buttons with blur for the menu.
 
 ## Writing rules
 

@@ -1,0 +1,45 @@
+---
+// Small header on every page except the homepage: the name top left, at the
+// height of the buttons, with the buttons right after it. It shares its
+// view-transition names with the homepage, so the big name glides up here.
+const path = Astro.url.pathname;
+const links = [
+  { href: '/work/', label: 'projects' },
+  { href: '/workshops/', label: 'workshops' },
+  { href: '/about/', label: 'about' },
+];
+---
+<header class="hdr">
+  <a href="/" class="brand small-brand" aria-label="bas brouwers, photographer, home"><span>bas brouwers</span><span>photographer</span></a>
+  <nav class="pills" aria-label="Main">
+    {links.map((l) => <a href={l.href} class:list={{ on: path.startsWith(l.href) }}>{l.label}</a>)}
+  </nav>
+</header>
+<style>
+  .hdr {
+    position: fixed;
+    top: 24px;
+    left: var(--pad);
+    right: var(--pad);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    pointer-events: none;
+  }
+  .hdr a { pointer-events: auto; }
+  .hdr::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 120px;
+    z-index: -1;
+    background: linear-gradient(var(--bg) 30%, transparent);
+    pointer-events: none;
+  }
+  .small-brand { font-size: 19px; line-height: 19px; }
+  @media (max-width: 809.98px) {
+    .hdr { top: 16px; gap: 12px; flex-wrap: wrap; }
+    .small-brand { font-size: 16px; line-height: 16px; }
+  }
+</style>

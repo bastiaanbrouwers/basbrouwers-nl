@@ -1,28 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Arrow from '../../components/Arrow.astro';
 import { photo } from '../../lib/img';
 import { getProjects } from '../../lib/projects';
 const projects = await getProjects();
 ---
 <Base title="projects · bas brouwers photography">
   <section class="wrap head">
-    <p class="small reveal">.projects</p>
     <h1 class="h1 reveal">Projects</h1>
   </section>
-  <section class="wrap list">
+  <section class="wrap tiles">
     {
       projects.map((p, i) => {
         const c = photo(p.cover ?? '');
         return (
-          <a class="proj grid8 reveal" href={`/work/${p.slug}/`}>
-            <span class="n small">{String(i + 1).padStart(2, '0')}</span>
-            <div class="meta">
-              <h2 class="h2">{p.title}</h2>
-              <p class="small">{[p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ')}</p>
+          <a class="tile reveal" href={`/work/${p.slug}/`} style={c.color ? `--c:${c.color}` : ''}>
+            <div class="img">{p.cover && <img src={c.src} srcset={c.srcset} sizes="(max-width: 809px) 100vw, 50vw" width={c.width} height={c.height} alt="" loading={i < 4 ? 'eager' : 'lazy'} />}</div>
+            <div class="cap">
+              <h2 class="h3">{p.title}</h2>
+              <span class="small">{[p.year, `${p.photos.length} photos`].filter(Boolean).join(' · ')}</span>
             </div>
-            <div class="thumb">{p.cover && <img src={c.src} srcset={c.srcset} sizes="30vw" width={c.width} height={c.height} alt="" loading={i < 3 ? 'eager' : 'lazy'} />}</div>
-            <span class="go"><Arrow /></span>
           </a>
         );
       })
@@ -30,17 +26,11 @@ const projects = await getProjects();
   </section>
 </Base>
 <style>
-  .head { padding-top: calc(var(--nav-h) + 96px); }
-  .head .h1 { margin-top: 16px; }
-  .list { margin-top: 48px; border-top: 1px solid var(--ink-10); }
-  .proj { position: relative; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--ink-10); column-gap: 24px; }
-  .n { grid-column: 1; }
-  .meta { grid-column: 2 / span 4; }
-  .meta .small { margin-top: 8px; }
-  .thumb { grid-column: 6 / span 2; overflow: hidden; background: var(--ink-10); aspect-ratio: 3 / 2; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .proj:hover .thumb img { transform: scale(1.04); }
-  .go { grid-column: 8; justify-self: end; transition: transform 0.3s; }
-  .proj:hover .go { transform: rotate(45deg); }
-  @media (max-width: 809.98px) { .head { padding-top: calc(var(--nav-h) + 40px); } .proj { row-gap: 16px; } .go { display: none; } }
+  .head { padding-top: 160px; }
+  .tiles { margin-top: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; }
+  .img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--c, rgba(255, 255, 255, 0.06)); }
+  .img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .tile:hover .img img { transform: scale(1.03); }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
+  @media (max-width: 809.98px) { .head { padding-top: 120px; } .tiles { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; } }
 </style>

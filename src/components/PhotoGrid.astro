@@ -1,32 +1,29 @@
 ---
 /**
- * Justified photo grid. Every photo keeps its own shape, portrait or landscape.
- * Rows fill the width, row height follows --row. Click opens a full-screen viewer.
+ * Photo grid on equal columns. A landscape photo takes one cell, a portrait
+ * takes two cells stacked, so it stands as tall as two landscapes and both feel
+ * the same size. Panoramas take two cells side by side. Gaps are filled where
+ * possible. Click opens a full-screen viewer.
  */
 import { photo } from '../lib/img';
 interface Props { photos: { src: string; alt: string }[]; id?: string }
 const { photos, id = 'grid' } = Astro.props;
 const items = photos.map((p) => ({ ...p, ...photo(p.src) }));
 ---
+<div class="pg-wrap">
 <div class="pg" data-grid={id}>
   {
     items.map((p, i) => {
       const r = p.width / p.height;
+      const shape = r < 0.95 ? 'tall' : r >= 2 ? 'wide' : 'flat';
       return (
-        <a
-          class="item"
-          href={p.full}
-          data-i={i}
-          data-full={p.full}
-          data-alt={p.alt}
-          style={`flex-grow:${(r * 100).toFixed(2)};flex-basis:calc(var(--row) * ${r.toFixed(4)})`}
-        >
-          <i style={`padding-bottom:${(100 / r).toFixed(4)}%`} />
-          <img src={p.src} srcset={p.srcset} sizes="(max-width: 809px) 100vw, 50vw" width={p.width} height={p.height} alt={p.alt} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+        <a class={`item ${shape}`} href={p.full} data-i={i} data-full={p.full} data-alt={p.alt}>
+          <img src={p.src} srcset={p.srcset} sizes={shape === 'wide' ? '(max-width: 1023px) 100vw, 66vw' : '(max-width: 1023px) 50vw, 33vw'} width={p.width} height={p.height} alt={p.alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
         </a>
       );
     })
   }
+</div>
 </div>
 
 <dialog class="viewer" data-viewer={id} aria-label="Photo viewer">
@@ -78,18 +75,30 @@ const items = photos.map((p) => ({ ...p, ...photo(p.src) }));
 </script>
 
 <style>
-  .pg { display: flex; flex-wrap: wrap; gap: var(--gap); }
-  .pg::after { content: ''; flex-grow: 999999; }
-  .item { position: relative; display: block; overflow: hidden; background: var(--ink-10); cursor: zoom-in; }
-  .item i { display: block; }
-  .item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
+  .pg-wrap { container-type: inline-size; }
+  .pg {
+    --cols: 3;
+    --g: 12px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    /* one row = a 3:2 landscape at column width */
+    grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--g)) / var(--cols) / 1.5);
+    grid-auto-flow: dense;
+    gap: var(--g);
+  }
+  .item { position: relative; display: block; overflow: hidden; background: rgba(255, 255, 255, 0.06); cursor: zoom-in; }
+  .item.tall { grid-row: span 2; }
+  .item.wide { grid-column: span 2; }
+  .item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .item:hover img { transform: scale(1.02); }
+  @media (max-width: 1023.98px) { .pg { --cols: 2; --g: 8px; } }
+  @media (max-width: 809.98px) { .pg { --g: 6px; } }
 
-  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
-  .viewer::backdrop { background: var(--paper); }
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); }
+  .viewer::backdrop { background: var(--bg); }
   .big { position: absolute; inset: 72px 96px 72px; width: calc(100% - 192px); height: calc(100% - 144px); object-fit: contain; }
   .cap { position: absolute; left: var(--pad); bottom: 28px; white-space: pre; }
-  .viewer button { background: none; border: 0; padding: 12px; cursor: pointer; color: var(--ink-50); }
+  .viewer button { background: none; border: 0; padding: 12px; cursor: pointer; color: var(--ink-50); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
   .viewer button:hover { color: var(--ink); }
   .nav { position: absolute; top: 50%; transform: translateY(-50%); }
   .prev { left: 16px; }

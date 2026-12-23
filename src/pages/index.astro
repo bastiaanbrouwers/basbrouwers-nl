@@ -17,7 +17,7 @@ const slides = projects.flatMap((p) =>
   }),
 );
 ---
-<Base bare>
+<Base bare bg={slides[0]?.c}>
   <div class="home">
     <div class="stage" aria-hidden="true">
       <figure class="print"><img alt="" /></figure>
@@ -25,9 +25,8 @@ const slides = projects.flatMap((p) =>
     </div>
 
     <div class="type">
-      <h1 class="big"><span class="line">bas brouwers</span></h1>
       <div class="row">
-        <p class="sub"><span class="line">photographer</span></p>
+        <h1 class="brand big"><span class="line">bas brouwers</span><span class="line">photographer</span></h1>
         <nav class="pills" aria-label="Main">
           <a href="/work/">projects</a>
           <a href="/workshops/">workshops</a>
@@ -60,7 +59,7 @@ const slides = projects.flatMap((p) =>
     at++;
     const back = 1 - front;
     await load(prints[back], s);
-    document.querySelector('.home').style.setProperty('--bg', s.c);
+    document.documentElement.style.setProperty('--bg', s.c);
     prints[back].classList.add('on');
     prints[front].classList.remove('on');
     front = back;
@@ -75,30 +74,23 @@ const slides = projects.flatMap((p) =>
 </script>
 
 <style>
-  .home {
-    --bg: #4a5a6a;
-    position: relative;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    background: var(--bg);
-    transition: background-color 1.2s ease;
-  }
+  .home { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+  :global(html) { transition: background-color 1.2s ease; }
 
   .stage { position: absolute; inset: 0; display: grid; place-items: center; }
   .print {
     grid-area: 1 / 1;
     margin: 0;
-    padding: clamp(16px, 2.4vw, 40px);
+    padding: clamp(14px, 2vw, 32px);
     background: var(--paper);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 24px 60px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 24px 60px rgba(0, 0, 0, 0.2);
     opacity: 0;
     transform: scale(0.985);
     transition: opacity 0.9s ease, transform 3.9s linear;
   }
   .print.on { opacity: 1; transform: scale(1); }
-  .print img { display: block; width: auto; height: auto; max-width: min(58vw, 1040px); max-height: 58vh; }
-  .print.portrait img { max-height: 68vh; max-width: 44vw; }
+  .print img { display: block; width: auto; height: auto; max-width: min(78vw, 1500px); max-height: 76vh; }
+  .print.portrait img { max-height: 84vh; max-width: 60vw; }
 
   .type {
     position: absolute;
@@ -111,51 +103,27 @@ const slides = projects.flatMap((p) =>
     pointer-events: none;
   }
   .type a { pointer-events: auto; }
-  .big, .sub {
-    margin: 0;
-    font-weight: 500;
-    color: #fff;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-    transition: opacity 1.6s ease;
-  }
-  .big { font-size: clamp(56px, 10vw, 196px); }
-  .sub { font-size: clamp(32px, 4.6vw, 92px); letter-spacing: -0.035em; }
-  .type.dim .big, .type.dim .sub { opacity: 0.3; }
-  .home:has(.pills:hover) .big, .home:has(.pills:hover) .sub { opacity: 1; }
-  .line { display: inline-block; animation: rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .row .line { animation-delay: 0.12s; }
+  .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .big { margin: 0; font-size: clamp(48px, 9.4vw, 180px); line-height: 0.95; transition: opacity 1.6s ease; }
+  .type.dim .big { opacity: 0.3; }
+  .home:has(.pills:hover) .big { opacity: 1; }
+  .line { animation: rise 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .line + .line { animation-delay: 0.12s; }
   @keyframes rise { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
-
-  .row { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); margin-top: 0.15em; flex-wrap: wrap; }
-  .pills { display: flex; gap: 8px; animation: fade 1s ease 0.5s both; }
-  .pills a {
-    font-family: var(--mono);
-    font-weight: 300;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    transition: background 0.25s ease, border-color 0.25s ease;
-  }
-  .pills a:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.7); }
+  .pills { padding-bottom: 1.6vw; animation: fade 1s ease 0.5s both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+  @media (max-width: 1023.98px) {
+    .row { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .pills { padding-bottom: 0; }
+  }
   @media (max-width: 809.98px) {
-    .print { padding: 12px; }
-    .print img { max-width: 80vw; max-height: 50vh; }
-    .print.portrait img { max-width: 66vw; max-height: 58vh; }
-    .row { gap: 14px; }
-    .pills a { font-size: 11px; padding: 8px 12px; }
+    .print { padding: 10px; }
+    .print img { max-width: 88vw; max-height: 60vh; }
+    .print.portrait img { max-width: 76vw; max-height: 66vh; }
   }
   @media (prefers-reduced-motion: reduce) {
     .line, .pills { animation: none; }
-    .print, .home { transition: none; }
+    .print, :global(html) { transition: none; }
   }
 </style>

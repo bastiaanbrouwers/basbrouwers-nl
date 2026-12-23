@@ -1,18 +1,19 @@
 ---
 import '../styles/global.css';
-import Nav from '../components/Nav.astro';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-interface Props { title?: string; description?: string; image?: string; bare?: boolean }
+interface Props { title?: string; description?: string; image?: string; bare?: boolean; bg?: string }
 const {
   title = 'bas brouwers · photography',
   description = 'Travel photography, portraits and small events. Workshops on the craft of photography.',
   image,
   bare = false,
+  bg = '#3d3a35',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" style={`--bg:${bg}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -24,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f4f3ef" />
+    <meta name="theme-color" content={bg} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/favicon-180.png" />
@@ -32,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     {!bare && <div class="bg-lines" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>}
-    {!bare && <Nav />}
+    {!bare && <Header />}
     <main><slot /></main>
     {!bare && <Footer />}
     <script>
