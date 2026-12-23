@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-type Entry = { width: number; height: number; variants: { w: number; path: string }[] };
+type Entry = { width: number; height: number; color?: string; variants: { w: number; path: string }[] };
 
 let manifest: Record<string, Entry> | null = null;
 function load(): Record<string, Entry> {
@@ -19,6 +19,7 @@ export interface Photo {
   full: string;
   width: number;
   height: number;
+  color?: string;
 }
 
 export function photo(src: string): Photo {
@@ -32,5 +33,6 @@ export function photo(src: string): Photo {
     full: v[v.length - 1].path,
     width: e.width,
     height: e.height,
+    color: e.color,
   };
 }

@@ -25,9 +25,10 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 
 ## Homepage
 
-- Only type and photos: "bas brouwers / photographer" in large type, fading to 30% after 3 seconds (full again on hover). Pill buttons (projects, workshops, about) to the right of "photographer", rounded, thin outline, background blur.
-- Behind it a random slideshow of every synced photo, one at a time, set like a print with a thin white border, 3 seconds each. No menu or footer on this page.
-- Projects list lives at /work/.
+- Full-screen slideshow of every synced photo in random order, 3 seconds each, no repeats until all have shown. Each photo sits like a print with a wide border in the paper colour.
+- The page background changes with each photo to a saturated colour taken from it. `scripts/optimise-photos.mjs` works this out per photo (hue from the most colourful pixels, kept mid-dark for white type) and stores it as `color` in `src/data/photos.json`. Near-grey photos get a warm dark grey.
+- White type, centred vertically: "bas brouwers" large, "photographer" smaller with the pill buttons (PROJECTS, WORKSHOPS, ABOUT) right after it. Type fades to 30% after 3 seconds, back to full while hovering the buttons. Pills: uppercase mono, rounded, thin white outline, background blur.
+- No menu or footer on this page. The projects list lives at /work/.
 
 ## Design
 
