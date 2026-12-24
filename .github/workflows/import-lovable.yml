@@ -1,0 +1,24 @@
+name: Import Lovable workshop images (one-off)
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import-lovable.yml, scripts/import-lovable.mjs]
+permissions:
+  contents: write
+concurrency:
+  group: photos
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/import-lovable.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/photos/workshops
+          if git diff --cached --quiet; then echo "Nothing found."; else git commit -m "Import workshop images from Lovable"; git pull --rebase; git push; fi
