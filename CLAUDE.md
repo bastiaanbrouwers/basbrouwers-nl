@@ -36,7 +36,7 @@ Photography site of Bas Brouwers: travel, portraits, small events, workshops and
 - `PhotoGrid`: equal columns (3 on desktop, 2 below 1024 px). A landscape fills one cell, a portrait spans two rows so it stands as tall as two landscapes, a panorama spans two columns. Dense packing fills gaps. Click opens a full-screen viewer.
 - /work/ shows the projects as large cover tiles, two per row.
 - No links to bas.plus or mentions of design work on this site.
-- /workshops/: copy from the old Lovable page (craft-of-photography.lovable.app), without dates or prices. No workshops are planned, so the call to action is "register interest" (Google Form) plus Instagram for questions. The three photos are placeholders from the albums until Bas sends the workshop photos.
+- /workshops/: copy from the old Lovable page (craft-of-photography.lovable.app), without dates or prices. No workshops are planned, so the call to action is "register interest" (Google Form) plus Instagram for questions. Photos come from the old Lovable page, copied once into `public/photos/workshops/` (hero.jpg plus gallery-06 to gallery-13). Not part of the Lightroom sync.
 - /about/: Bas's own copy ("Hi, Bas here,"), with email and Instagram (@bastiaanbrouwers) buttons.
 
 ## Design
