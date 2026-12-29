@@ -33,12 +33,36 @@
     "slug": "georgie",
     "name": "Georgië",
     "share": "https://lightroom.adobe.com/shares/ddb634a72b3a4966ad5b5d5d977967fa",
-    "count": 59
+    "count": 58
   },
   {
     "slug": "tuscany",
     "name": "Tuscany",
     "share": "https://lightroom.adobe.com/shares/0702c2274cd540bfa11cac87978c8218",
     "count": 77
+  },
+  {
+    "slug": "san-francisco",
+    "name": "San Francisco",
+    "share": "https://lightroom.adobe.com/shares/17ea71360a484c2f9752763dc5e2f63b",
+    "count": 128
+  },
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "share": "https://lightroom.adobe.com/shares/d19ca3d6d9ed47be8c1ac6e148833566",
+    "count": 18
+  },
+  {
+    "slug": "chicago",
+    "name": "Chicago",
+    "share": "https://lightroom.adobe.com/shares/941f5969cf244dcab165bfaceb82562f",
+    "count": 60
+  },
+  {
+    "slug": "brazil",
+    "name": "Brazil",
+    "share": "https://lightroom.adobe.com/shares/670c648c6e7640738f231120193d3ba0",
+    "count": 38
   }
 ]
